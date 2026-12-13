@@ -1,0 +1,16 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.17, pytest-9.2.0, pluggy-1.7.0 -- C:\temp\official-run\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\temp\official-run\automation\mfa_checker
+collecting ... collected 8 items
+
+tests/test_pipeline.py::test_labeled_environment_matches_ground_truth PASSED [ 12%]
+tests/test_pipeline.py::test_report_records_timestamp_account_and_timing PASSED [ 25%]
+tests/test_pipeline.py::test_wrong_account_is_refused_before_any_iam_call PASSED [ 37%]
+tests/test_pipeline.py::test_cli_exit_code_for_wrong_account PASSED      [ 50%]
+tests/test_pipeline.py::test_missing_permission_fails_closed PASSED      [ 62%]
+tests/test_pipeline.py::test_empty_account_gives_valid_empty_report PASSED [ 75%]
+tests/test_pipeline.py::test_masked_report_hides_account_id_but_snapshot_keeps_it PASSED [ 87%]
+tests/test_pipeline.py::test_collector_issues_only_read_only_calls PASSED [100%]
+
+============================== 8 passed in 2.49s ==============================

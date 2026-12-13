@@ -1,0 +1,18 @@
+policy\mfa_test.rego:49:
+data.mfa_test.test_empty_account: PASS (2.1223ms)
+policy\mfa_test.rego:58:
+data.mfa_test.test_empty_device_list_is_never_compliant: PASS (2.1223ms)
+policy\mfa_test.rego:24:
+data.mfa_test.test_t1_compliant: PASS (2.1223ms)
+policy\mfa_test.rego:36:
+data.mfa_test.test_t5_compliant: PASS (2.1223ms)
+policy\mfa_test.rego:30:
+data.mfa_test.test_t3_not_applicable: PASS (2.1223ms)
+policy\mfa_test.rego:33:
+data.mfa_test.test_t4_noncompliant: PASS (2.1223ms)
+policy\mfa_test.rego:27:
+data.mfa_test.test_t2_noncompliant: PASS (3.119ms)
+policy\mfa_test.rego:40:
+data.mfa_test.test_noncompliant_list_is_sorted_and_exact: PASS (4.1157ms)
+--------------------------------------------------------------------------------
+PASS: 8/8
