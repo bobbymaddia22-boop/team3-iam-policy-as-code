@@ -6,3 +6,4 @@
 # Evidence files are hashed, so Git must not change their line endings
 evidence/run-03/** -text
 evidence/support/credential-report-cross-check/** -text
+evidence/final-release/** -text
