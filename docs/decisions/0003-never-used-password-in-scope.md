@@ -1,8 +1,8 @@
 # 0003: Treat a never-used password as in scope (no grace period)
 
 **Date:** 2026-11-22
-**Status:** Proposed
-**Decided by:** Proposed by Bobby Maddia; the team confirms it in the team channel, then this changes to Accepted
+**Status:** Accepted
+**Decided by:** Proposed by Bobby Maddia; confirmed by the whole team in the team channel
 
 ## Context
 Test user t7 has a console password that must be reset at next sign-in, has never been used, and has no MFA device. The question is whether a new user gets a grace period before the control applies.
