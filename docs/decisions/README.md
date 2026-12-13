@@ -32,4 +32,4 @@ What this means for the tests, evidence, and what we can claim.
 |-----|-------|--------|
 | 0001 | Scope the control to registered MFA devices | Accepted |
 | 0002 | Separate data collection from policy evaluation | Accepted |
-| 0003 | Treat a never-used password as in scope (no grace period) | Proposed |
+| 0003 | Treat a never-used password as in scope (no grace period) | Accepted |
