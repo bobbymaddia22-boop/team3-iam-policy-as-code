@@ -30,8 +30,8 @@ configuration check. It covers this project's tool and evidence, not the securit
 | Threat | Control in the project | Evidence |
 |--------|------------------------|----------|
 | The tool runs against the wrong account | `--approved-account-id` is checked first; a mismatch exits with code 2 before any IAM call | Live run and unit tests, `evidence/support/scanner-identity-and-negative-tests/` |
-| The tool changes something in AWS | Scanner identity has `ListUsers`, `ListMFADevices`, `GetLoginProfile` only; a test fails if any other call is made | `scanner-iam-policy.json`, `automation/mfa_checker/tests/test_pipeline.py` |
-| A failed or partial scan gives a false "all clear" | Any AWS error exits with code 3 and writes no report | Live run under a no-permission identity |
+| The tool changes something in AWS | Scanner identity has `ListUsers`, `ListMFADevices`, `GetLoginProfile` only; a test fails if any other call is made | `scanner-iam-policy.json`, `automation/mfa_checker/tests/test_pipeline.py`, live write attempt denied (screenshot 25 in `evidence/support/scanner-identity-and-negative-tests/`) |
+| A failed or partial scan gives a false "all clear" | Any AWS error exits with code 3 and writes no report | Live run under a no-permission identity; live run with one call (GetLoginProfile) denied (screenshots 24 and 26) |
 | Account ID leaks through reports | `--mask-account-id`; `snapshot.json` is in `.gitignore` | `.gitignore`, README rules |
 | Account ID leaks through screenshots or error text | A person checks every screenshot at full size. Error text still prints the full ID, so it is cropped or masked before commit | Documented in `evidence/README.md` |
 | Credentials or keys are committed | Rules in the README and working agreement; the history was scanned for keys and 12-digit account IDs before publication | Scan of the full history |
@@ -45,7 +45,6 @@ configuration check. It covers this project's tool and evidence, not the securit
 - **Point-in-time.** A result is true only at the moment of the run. A user changed afterward is not reflected.
 - **Small, synthetic populations.** Accuracy figures are descriptive, not an estimate for real accounts.
 - **One method of reading devices.** How passkeys and security keys appear in the device list was not verified until the sandbox run that includes one.
-- **Partial permission denial.** A scan that is denied on some calls but not others, has not been tested in a live run.
 - **Registered is not enforced.** The check shows a device is registered. It does not show AWS blocks a sign-in that lacks MFA.
 - **Local copies.** The snapshot holds the full account ID on the operator's machine until it is deleted.
 - **Single auditor.** In the blind test, the tester built the users and did the only audit.
