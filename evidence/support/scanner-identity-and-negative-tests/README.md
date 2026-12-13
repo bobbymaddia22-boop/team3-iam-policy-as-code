@@ -13,6 +13,8 @@
 | Validation script (check_mfa_status.py), denied permission | scanner-readonly | AccessDenied, clean error | 2 | 22 |
 | Validation script (check_mfa_status.py) | validation-readonly (6-action policy) | t2 and t4 FAIL; root MFA PASS | 1 | 23 |
 | Checker, AWS error | no-permission user | AccessDenied on iam:ListUsers; no report written | 3 | 24 |
+| Write attempt (`aws iam create-user`) | scanner-readonly | AccessDenied: not authorized to perform iam:CreateUser; nothing created | n/a (AWS CLI error) | 25 |
+| Checker, partial permission denial (iam:GetLoginProfile explicitly denied by a temporary policy) | scanner-readonly | AccessDenied, no report written. After the temporary policy was removed, a repeat run scanned 43 users | 3 (0 after removal) | 26 |
 
 report.csv is the checker output (bobby-admin, scanner-readonly, validation-readonly) removed so every user is in the answer key.
 

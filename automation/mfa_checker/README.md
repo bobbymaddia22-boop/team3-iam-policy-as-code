@@ -57,7 +57,7 @@ Tested with Python 3.13.17, boto3 1.43.126, moto 5.2.5, pytest 9.2.0, OPA 1.22.2
 
 ## Sandbox results
 
-First sandbox run: 5 of 5 users matched the expected labels in 0.56 seconds. Later runs under the restricted scanner identity matched 8 of 8 users. A wrong approved account ID exits with code 2 and makes no IAM call. A denied permission exits with code 3 and writes no report.
+First sandbox run: 5 of 5 users matched the expected labels in 0.56 seconds. Later runs under the restricted scanner identity matched 8 of 8 users. A wrong approved account ID exits with code 2 and makes no IAM call. A denied permission exits with code 3 and writes no report. A live test confirmed two safety limits of the scanner identity: a write attempt (iam:CreateUser) was denied, and a scan denied on one call (GetLoginProfile) stopped with exit code 3 and wrote no report (screenshots 25 and 26 in evidence/support/scanner-identity-and-negative-tests/).
 
 ## Known limits
 
@@ -65,7 +65,6 @@ First sandbox run: 5 of 5 users matched the expected labels in 0.56 seconds. Lat
 - The check shows that an MFA device is registered. It does not test whether AWS blocks a sign in or API call without MFA.
 - It covers IAM users only. IAM Identity Center users are outside it.
 - It is a snapshot of one moment.
-- A partial permission denial and a write attempt under the scanner identity have not been tested.
 - How passkeys and security keys appear in the device list is unverified.
 - `--mask-account-id` only changes report files. Console screenshots and AWS error text can still show the full account ID, so check every screenshot before committing.
 
