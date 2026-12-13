@@ -53,7 +53,7 @@ opa test policy/ -v                 # 8 Rego unit tests
 OPA_BIN=/path/to/opa pytest -v tests/   # 8 end-to-end tests on simulated IAM
 ```
 
-Tested with Python 3.13, boto3 1.43.111, moto 5.2.3, OPA 1.21.1.
+Tested with Python 3.13.17, boto3 1.43.126, moto 5.2.5, pytest 9.2.0, OPA 1.22.2 (Run 01 used OPA 1.21.1 in AWS CloudShell).
 
 ## Sandbox results
 
